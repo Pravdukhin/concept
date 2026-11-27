@@ -453,6 +453,9 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 @media (max-width:760px){ .mac .base{margin:0 -3%} #interactive .stg{margin-right:4%} #interactive .stg .ph{width:27%;right:-5%;bottom:-6%;border-width:3px} }
 .noph #interactive .stg .ph{display:none}
 .noph #interactive .stg{display:block;max-width:980px}
+/* v8.3: a presentation without a phone recording: the laptop keeps its usual size and stands in the middle */
+@media (min-width:761px){ #interactive .stg.nophone{justify-content:center} #interactive .stg.nophone .mac{flex:0 0 auto;width:calc(100% - clamp(120px,20%,220px) - clamp(18px,3vw,40px))} }
+@media (max-width:760px){ #interactive .stg.nophone{margin-right:0} }
 </style>
 
 <style>
@@ -1513,7 +1516,9 @@ if (location.hash && PROJECTS.some(p => '#' + p.slug === location.hash)) openPro
 // Add a new one by adding a row; the site map (nav.js) reads this list too.
 const PRES = [
   { url: 'https://demo.pravdukhin.com/private-event-164/', t: 'Private event · 164 guests', t_ru: 'Частное мероприятие · 164 гостя', thumb: "/w/pres/ge_t.jpg", code: "/w/pres/private-event-164" },
-  { url: 'https://demo.pravdukhin.com/private-event-63/', t: 'Private event · 63 guests', t_ru: 'Частное мероприятие · 63 гостя', thumb: "/w/pres/ist_t.jpg", code: "/w/pres/private-event-63" }
+  { url: 'https://demo.pravdukhin.com/private-event-63/', t: 'Private event · 63 guests', t_ru: 'Частное мероприятие · 63 гостя', thumb: "/w/pres/ist_t.jpg", code: "/w/pres/private-event-63" },
+  { url: 'https://demo.pravdukhin.com/conference-709/', t: 'Conference · 709 seats', t_ru: 'Конференция · 709 мест', thumb: "/w/pres/conference-709_t.jpg", code: "/w/pres/conference-709", still: 1, nophone: 1, nolang: 1 },
+  { url: 'https://demo.pravdukhin.com/conference-1100/', t: 'Conference · 1100 guests', t_ru: 'Конференция · 1100 гостей', thumb: "/w/pres/conference-1100_t.jpg", code: "/w/pres/conference-1100", nophone: 1, nolang: 1 }
 ];
 let PRI = 0;
 // layout: chosen pv2 + rva (16.11); the other options stay reachable for comparison: ?pv=1|3, ?rv=b|c, ?ph=0 (no phone)
@@ -1540,7 +1545,12 @@ function renderPres() {
   s.querySelector('#prGo').href = p.url + '?lang=' + LANG;
   const dv = s.querySelector('.dv'), pv = s.querySelector('.ph video');
   dv.dataset.m = '1';
-  setV(dv, p.code + '_desktop_' + lg); setV(pv, p.code + '_phone_' + lg);
+  // v8.3: a presentation may have one file for both languages (nolang), no phone recording (nophone), only a still (still)
+  const sfx = p.nolang ? '' : '_' + lg;
+  const off = v => { v.pause(); v.dataset.src = ''; if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); } };
+  s.querySelector('.stg').classList.toggle('nophone', !!p.nophone);
+  if (p.still) { off(dv); dv.poster = p.code + '_desktop' + sfx + '.jpg' + PRV; } else setV(dv, p.code + '_desktop' + sfx);
+  if (p.nophone) off(pv); else setV(pv, p.code + '_phone' + sfx);
   syncPres();
 }
 (() => {
@@ -1564,6 +1574,6 @@ function renderPres() {
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-l]')) setTimeout(label, 0); });
 })();
 </script>
-<script src="/v8/nav.js?v=33" data-v="D" data-page="main" data-main="/v8/" data-scan="/v8/3d-venue-scanning/"></script>
+<script src="/v8/nav.js?v=34" data-v="D" data-page="main" data-main="/v8/" data-scan="/v8/3d-venue-scanning/"></script>
 </body>
 </html>
