@@ -409,8 +409,8 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
   .stg .ph{width:24%;right:0;bottom:-8%;border-radius:16px;border-width:4px}
   .prs{flex-direction:column;align-items:stretch;margin-top:30px}
   .prs .go{align-items:flex-start}
-  .prt{margin:-3px calc(-1 * var(--pad));padding:5px var(--pad)}
-  .prt button,.prt img{width:138px}
+  .prt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;overflow:visible;margin:-3px;padding:5px}
+  .prt button,.prt img,.pv3 .prt button,.pv3 .prt img{width:100%}
 }
 /* Delivery options: rva two frames, rvb brackets, rvc filled + framed */
 .rva .phs .fr2{display:block}
