@@ -1520,7 +1520,8 @@ const PRES = [
   { url: 'https://demo.pravdukhin.com/conference-709/', t: 'Conference · 709 guests', t_ru: 'Конференция · 709 гостей', thumb: "/w/pres/conference-709_t.jpg?v=3", code: "/w/pres/conference-709" },
   { url: 'https://demo.pravdukhin.com/conference-1100/', t: 'Conference · 1100 guests', t_ru: 'Конференция · 1100 гостей', thumb: "/w/pres/conference-1100_t.jpg?v=3", code: "/w/pres/conference-1100" }
 ];
-let PRI = 0;
+// v8.3.5: ?pr=N (1-based) opens presentation N; the short links /interactive/1..4 lead here
+let PRI = (() => { const n = parseInt(new URLSearchParams(location.search).get('pr'), 10); if (n >= 1 && n <= PRES.length) { window.__PR0 = n; return n - 1; } return 0; })();
 // layout: chosen pv2 + rva (16.11); the other options stay reachable for comparison: ?pv=1|3, ?rv=b|c, ?ph=0 (no phone)
 (() => { const q = new URLSearchParams(location.search), h = document.documentElement;
   h.classList.add('pv' + (/^[123]$/.test(q.get('pv')) ? q.get('pv') : '2'), 'rv' + (/^[abc]$/.test(q.get('rv')) ? q.get('rv') : 'a'));
@@ -1574,6 +1575,6 @@ function renderPres() {
   document.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-l]')) setTimeout(label, 0); });
 })();
 </script>
-<script src="/v8/nav.js?v=35" data-v="D" data-page="main" data-main="/v8/" data-scan="/v8/3d-venue-scanning/"></script>
+<script src="/v8/nav.js?v=36" data-v="D" data-page="main" data-main="/v8/" data-scan="/v8/3d-venue-scanning/"></script>
 </body>
 </html>

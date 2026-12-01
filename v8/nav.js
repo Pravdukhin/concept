@@ -723,6 +723,7 @@ else if (/Telegram/i.test(UA)) ev('inapp/telegram', 'Opened in the Telegram brow
 if (PAGE === 'main') {
   const h = (HASH0 || '').slice(1);
   if (h && (SEC.includes(h) || h === 'presentation' || projs().some(p => p[0] === h))) ev('landing/' + h, 'Came by a direct link to ' + h, 1);
+  if (window.__PR0) ev('landing/interactive-' + window.__PR0, 'Came by a link to presentation ' + window.__PR0, 1);
   // first screen: loaded, and in how long; or left before it loaded
   const t0 = 0;   // performance.now() counts from the start of the page load
   const lt = setInterval(() => { if (typeof LREADY !== 'undefined' && LREADY) { clearInterval(lt); ev('ring/loaded ' + secs(performance.now() - t0), 'First screen loaded', 1); } }, 250);
