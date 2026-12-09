@@ -602,7 +602,8 @@ if (PAGE === 'main' && location.hash) {
   const run = () => {
     // a project link (#slug): the page already opened it; put the landing at the portfolio behind it
     if (projs().some(p => p[0] === h)) { const w = document.getElementById('work'); if (w) { if (typeof freeScroll === 'function') freeScroll(); scrollTo({ top: w.getBoundingClientRect().top + scrollY - 56, behavior: 'instant' }); } return; }
-    history.replaceState(null, '', location.pathname);
+    // v8.3.9: a section keeps its address, so opening the page elsewhere (Safari from Telegram) lands there again
+    history.replaceState(null, '', SEC.includes(h) ? location.pathname + location.search + '#' + h : location.pathname);
     if (/^s[0-4]$/.test(h)) { const j = +h[1]; if (j > 0) { const t = setInterval(() => { if (typeof LREADY !== 'undefined' && LREADY) { clearInterval(t); returnTo(j); } }, 150); } }
     else if (SEC.includes(h)) {
       // back from the scanning page to the button pressed in that section: the button near the bottom of the screen
