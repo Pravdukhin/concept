@@ -19,7 +19,7 @@ const PROJ_COPY = [["tuscany-2026", "Private event in Italy", 2026, "Частн�
 const projs = () => (typeof PROJECTS !== 'undefined' ? PROJECTS.map(p => [p.slug, (lang() === 'ru' && p.title_ru) || p.title, p.year])
   : PROJ_COPY.map(p => [p[0], (lang() === 'ru' && p[3]) || p[1], p[2]]));
 // v8.1: interactive presentations: the landing's PRES when present, else this copy (update it when presentations change)
-const PRES_COPY = [['https://demo.pravdukhin.com/private-event-164/', 'Private event · 164 guests', 'Частное мероприятие · 164 гостя'], ['https://demo.pravdukhin.com/private-event-63/', 'Private event · 63 guests', 'Частное мероприятие · 63 гостя'], ['https://demo.pravdukhin.com/conference-709/', 'Conference · 709 guests', 'Конференция · 709 гостей'], ['https://demo.pravdukhin.com/conference-1100/', 'Conference · 1100 guests', 'Конференция · 1100 гостей']];
+const PRES_COPY = [['https://demo.pravdukhin.com/private-event-164/', 'Private event · 164 guests', 'Частное мероприятие · 164 гостя'], ['https://demo.pravdukhin.com/private-event-63/', 'Private event · 63 guests', 'Частное мероприятие · 63 гостя'], ['https://demo.pravdukhin.com/conference-709/', 'Conference · 709 guests', 'Конференция · 709 гостей'], ['https://demo.pravdukhin.com/conference-1100/', 'Conference · 1100 guests', 'Конференция · 1100 гостей'], ['https://demo.pravdukhin.com/private-event-132/', 'Private event · 132 guests', 'Частное мероприятие · 132 гостя']];
 const pres = () => (typeof PRES !== 'undefined' ? PRES.map(p => [p.url, (lang() === 'ru' && p.t_ru) || p.t]) : PRES_COPY.map(p => [p[0], (lang() === 'ru' && p[2]) || p[1]]));
 const dlg = document.getElementById('dlg');
 const dlgOpen = () => !!(dlg && dlg.open);
